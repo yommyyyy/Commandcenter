@@ -1,0 +1,39 @@
+import Link from "next/link";
+import { Pill } from "@/components/ui";
+
+export function TopNav({ active }: { active?: "daily" | "command" | "fleet" }) {
+  const item = (href: string, label: string, key: typeof active) => {
+    const isActive = active === key;
+    return (
+      <Link
+        href={href}
+        className={`rounded-xl border px-3 py-2 text-sm transition ${
+          isActive
+            ? "border-white/20 bg-white/10"
+            : "border-white/10 bg-white/5 hover:bg-white/10"
+        }`}
+      >
+        {label}
+      </Link>
+    );
+  };
+
+  return (
+    <div className="flex items-center justify-between gap-3">
+      <div className="flex items-center gap-2">
+        <div className="hidden sm:block">
+          <Pill tone="good">● SYSTEM</Pill>
+        </div>
+        <div className="text-xs tracking-[0.28em] text-neutral-400">
+          ROYAL TRANSPORTATION
+        </div>
+      </div>
+
+      <div className="flex items-center gap-2">
+        {item("/daily", "Daily", "daily")}
+        {item("/command", "Command", "command")}
+        {item("/fleet", "Fleet", "fleet")}
+      </div>
+    </div>
+  );
+}

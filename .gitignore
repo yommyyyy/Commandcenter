@@ -39,3 +39,5 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+printf "\n# Local secrets/uploads\n.data/\n" >> .gitignore

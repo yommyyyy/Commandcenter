@@ -1,0 +1,51 @@
+import { CommandCenter } from "@/components/command-center";
+import { TopNav } from "@/components/top-nav";
+import { mockDaily, mockOverview } from "@/lib/mock";
+import type { CommandSeriesPoint } from "@/lib/command-series";
+
+function buildMockSeries(days = 30): CommandSeriesPoint[] {
+  const out: CommandSeriesPoint[] = [];
+
+  for (let i = days - 1; i >= 0; i--) {
+    const d = new Date();
+    d.setDate(d.getDate() - i);
+    const date = d.toISOString().slice(0, 10);
+
+    const baseRevenue = 1200 + (days - 1 - i) * 18;
+    const fuel = 105 + ((days - 1 - i) % 5) * 9;
+    const tolls = 28 + ((days - 1 - i) % 3) * 5;
+    const insurance = 40;
+    const payroll = 215 + ((days - 1 - i) % 7) * 7;
+    const other = 22 + ((days - 1 - i) % 4) * 3;
+
+    const miles = 240 + ((days - 1 - i) % 8) * 18;
+
+    out.push({
+      date,
+      revenue: baseRevenue,
+      fuel,
+      tolls,
+      insurance,
+      payroll,
+      other,
+      miles,
+      anomalyCount: (days - 1 - i) % 9 === 0 ? 1 : 0,
+    });
+  }
+
+  return out;
+}
+
+export default function CommandPage() {
+  const series = buildMockSeries(30);
+
+  return (
+    <main className="min-h-dvh bg-neutral-950 text-neutral-100">
+      <div className="mx-auto max-w-7xl px-6 pt-8">
+        <TopNav active="command" />
+      </div>
+
+      <CommandCenter daily={mockDaily} overview={mockOverview} series={series} />
+    </main>
+  );
+}

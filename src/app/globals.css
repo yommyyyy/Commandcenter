@@ -24,3 +24,11 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+/* Subtle premium background glow */
+.bg-glow {
+  background:
+    radial-gradient(900px 500px at 10% 0%, rgba(46, 214, 255, 0.12), transparent 55%),
+    radial-gradient(700px 450px at 90% 10%, rgba(43, 227, 140, 0.10), transparent 55%),
+    radial-gradient(800px 600px at 50% 120%, rgba(255, 255, 255, 0.06), transparent 60%),
+    #0a0a0b;
+}

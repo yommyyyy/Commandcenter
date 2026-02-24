@@ -1,0 +1,9 @@
+[
+  {
+    "ts": "2026-02-23T06:16:50.046Z",
+    "type": "info",
+    "source": "system",
+    "title": "Ops feed initialized",
+    "detail": "This is where OpenClaw activity will appear."
+  }
+]
